@@ -16,7 +16,7 @@ def main():
     idx = 0
     g = nums[idx]; idx += 1
     out_lines = []
-    push = heapq.heappush; pop = heapq.heappop
+    push = heapq.heappush; pop = heapq.heappop; heapify = heapq.heapify
     for _ in range(g):
         n = nums[idx]; m = nums[idx+1]; idx += 2
         adj = [[] for _ in range(n)]
@@ -26,7 +26,7 @@ def main():
             adj[u].append(v)
             indeg[v] += 1
         heap = [v for v in range(n) if indeg[v] == 0]
-        heapq.heapify(heap)
+        heapify(heap)
         order = []
         while heap:
             u = pop(heap)
