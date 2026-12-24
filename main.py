@@ -13,27 +13,28 @@ def main():
     with open(os.path.join(in_dir, name), 'rb') as f:
         data = f.read()
     nums = list(map(int, data.split()))
-    it = iter(nums)
-    g = next(it)
+    idx = 0
+    g = nums[idx]; idx += 1
     out_lines = []
+    push = heapq.heappush; pop = heapq.heappop
     for _ in range(g):
-        n = next(it); m = next(it)
+        n = nums[idx]; m = nums[idx+1]; idx += 2
         adj = [[] for _ in range(n)]
         indeg = [0] * n
         for _ in range(m):
-            u = next(it); v = next(it)
+            u = nums[idx]; v = nums[idx+1]; idx += 2
             adj[u].append(v)
             indeg[v] += 1
         heap = [v for v in range(n) if indeg[v] == 0]
         heapq.heapify(heap)
         order = []
         while heap:
-            u = heapq.heappop(heap)
+            u = pop(heap)
             order.append(str(u))
             for v in adj[u]:
                 indeg[v] -= 1
                 if indeg[v] == 0:
-                    heapq.heappush(heap, v)
+                    push(heap, v)
         out_lines.append(' '.join(order))
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, name[:-3] + '.out'), 'w') as f:
