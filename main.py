@@ -28,9 +28,10 @@ def main():
         heap = [v for v in range(n) if indeg[v] == 0]
         heapify(heap)
         order = []
+        app = order.append
         while heap:
             u = pop(heap)
-            order.append(str(u))
+            app(str(u))
             for v in adj[u]:
                 indeg[v] -= 1
                 if indeg[v] == 0:
